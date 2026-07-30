@@ -198,7 +198,7 @@ input[type="checkbox"] { width: 16px; height: 16px; margin: 0; accent-color: var
   .brand div > span, .local-note { display: none; }
   .primary-nav { display: flex; padding-bottom: 2px; overflow-x: auto; scrollbar-width: none; }
   .primary-nav::-webkit-scrollbar { display: none; }
-  .primary-nav a { flex: 0 0 auto; grid-template-columns: 18px auto; min-height: 38px; }
+  .primary-nav a { flex: 0 0 auto; grid-template-columns: 18px auto; min-height: 44px; }
   .topbar { top: 0; min-height: 62px; padding: 9px 16px; }
   .module-root { padding: 18px 14px 48px; }
   .selection-bar { top: 70px; }

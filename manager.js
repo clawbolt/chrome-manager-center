@@ -77,6 +77,8 @@ async function route(preserveFocus = false) {
     if (link.dataset.route === routeName) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
+  document.querySelector(`#primary-nav [data-route="${routeName}"]`)
+    ?.scrollIntoView({ block: "nearest", inline: "center" });
 
   root.replaceChildren(renderState("loading", "正在加载模块…"));
   try {
