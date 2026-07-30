@@ -215,6 +215,7 @@ input[type="checkbox"] { width: 16px; height: 16px; margin: 0; accent-color: var
   .brand strong { font-size: 13px; }
   h1 { font-size: 19px; }
   .module-layout, .settings-band, .toolbar, .field { min-width: 0; }
+  button, .icon-button, input[type="text"], input[type="search"], input[type="url"], input[type="date"], input[type="datetime-local"], select, .check-label, .trail-record-switch { min-height: 44px; }
   .toolbar { align-items: stretch; }
   .field, .toolbar > button { width: 100%; }
   .field > input, .field > select { width: 100%; min-width: 0; }
@@ -224,6 +225,8 @@ input[type="checkbox"] { width: 16px; height: 16px; margin: 0; accent-color: var
   .module-card-state { margin-top: 0; }
   .category-grid { grid-template-columns: 1fr; }
   .action-band { align-items: stretch; flex-direction: column; }
+  .data-panel { overflow-x: auto; }
+  .data-body { overflow: visible; }
   .data-header.trail-columns { display: none; }
   .trail-day-heading { min-width: 0; }
   .data-row.trail-columns {
