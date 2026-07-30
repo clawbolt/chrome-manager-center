@@ -47,7 +47,7 @@ h1,
 .eyebrow {
   margin-bottom: 1px;
   color: var(--accent);
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
   line-height: 1.4;
 }
@@ -80,7 +80,7 @@ h1 {
 }
 
 .trail-item {
-  height: 39px;
+  height: 44px;
   border-bottom: 1px solid #e5e9e7;
 }
 
@@ -124,7 +124,7 @@ h1 {
 }
 
 .trail-title {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 650;
   line-height: 17px;
 }
@@ -134,7 +134,7 @@ h1 {
   justify-content: space-between;
   gap: 12px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
   line-height: 14px;
 }
 
@@ -188,14 +188,14 @@ h1 {
   place-items: center;
   gap: 1px;
   min-width: 0;
-  min-height: 34px;
+  min-height: 44px;
   padding: 2px 3px;
   border: 1px solid #c5cec9;
   border-radius: 5px;
   background: #ffffff;
   color: #35413b;
   font: inherit;
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.2;
   cursor: pointer;
 }
