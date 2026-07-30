@@ -1,12 +1,6 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { trailView, visibleTrailCount } from "./popup-state.mjs";
-
-assert.equal(visibleTrailCount({ availableHeight: 440, rowHeight: 44, total: 10 }), 10);
-assert.equal(visibleTrailCount({ availableHeight: 400, rowHeight: 44, total: 10 }), 9);
-assert.equal(visibleTrailCount({ availableHeight: 200, rowHeight: 44, total: 10 }), 8);
-assert.equal(visibleTrailCount({ availableHeight: 440, rowHeight: 44, total: 5 }), 5);
-assert.equal(visibleTrailCount({ availableHeight: 440, rowHeight: 0, total: 10 }), 0);
+import { trailView } from "./popup-state.mjs";
 
 const valid = trailView({
   url: "https://www.example.com/path",
@@ -27,7 +21,8 @@ assert.deepEqual(trailView({ url: "javascript:alert(1)", visitedAt: "invalid" })
 
 const popupHtml = await readFile(new URL("./popup.html", import.meta.url), "utf8");
 const popupJs = await readFile(new URL("./popup.js", import.meta.url), "utf8");
-assert.match(popupJs, /getVisits\(\{ limit: 10 \}\)/);
+assert.match(popupJs, /const TRAIL_LIMIT = 8;/);
+assert.match(popupJs, /getVisits\(\{ limit: TRAIL_LIMIT \}\)/);
 assert.deepEqual(
   [...popupHtml.matchAll(/data-route="([a-z-]+)"/g)].map((match) => match[1]),
   ["tabs", "extensions", "history", "trail", "bookmarks", "downloads", "privacy", "site-settings"],

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Chrome 管理中心</title>
     <link rel="stylesheet" href="manager.css" />
+    <link rel="stylesheet" href="icons.css" />
   </head>
   <body>
     <div class="app-shell">
@@ -17,15 +18,24 @@
           </div>
         </div>
         <nav id="primary-nav" class="primary-nav">
-          <a href="#/home" data-route="home"><span aria-hidden="true">⌂</span>首页</a>
-          <a href="#/tabs" data-route="tabs"><span aria-hidden="true">▤</span>标签页与窗口</a>
-          <a href="#/extensions" data-route="extensions"><span aria-hidden="true">◇</span>扩展程序</a>
-          <a href="#/history" data-route="history"><span aria-hidden="true">◷</span>历史记录</a>
-          <a href="#/trail" data-route="trail"><span aria-hidden="true">◎</span>浏览足迹</a>
-          <a href="#/bookmarks" data-route="bookmarks"><span aria-hidden="true">☆</span>书签</a>
-          <a href="#/downloads" data-route="downloads"><span aria-hidden="true">⇩</span>下载</a>
-          <a href="#/privacy" data-route="privacy"><span aria-hidden="true">◉</span>隐私与网站数据</a>
-          <a href="#/site-settings" data-route="site-settings"><span aria-hidden="true">⚙</span>网站权限与存储</a>
+          <div class="nav-group">
+            <p>总览</p>
+            <a href="#/home" data-route="home"><span aria-hidden="true"></span>首页</a>
+          </div>
+          <div class="nav-group">
+            <p>浏览管理</p>
+            <a href="#/tabs" data-route="tabs"><span aria-hidden="true"></span>标签页与窗口</a>
+            <a href="#/extensions" data-route="extensions"><span aria-hidden="true"></span>扩展程序</a>
+            <a href="#/history" data-route="history"><span aria-hidden="true"></span>历史记录</a>
+            <a href="#/trail" data-route="trail"><span aria-hidden="true"></span>浏览足迹</a>
+          </div>
+          <div class="nav-group">
+            <p>内容与设置</p>
+            <a href="#/bookmarks" data-route="bookmarks"><span aria-hidden="true"></span>书签</a>
+            <a href="#/downloads" data-route="downloads"><span aria-hidden="true"></span>下载</a>
+            <a href="#/privacy" data-route="privacy"><span aria-hidden="true"></span>隐私与网站数据</a>
+            <a href="#/site-settings" data-route="site-settings"><span aria-hidden="true"></span>网站权限与存储</a>
+          </div>
         </nav>
         <div class="local-note">数据仅在当前页面和 Chrome 本机 API 中处理</div>
       </aside>
@@ -36,7 +46,7 @@
             <p id="page-kicker" class="kicker">管理中心</p>
             <h1 id="page-title">首页</h1>
           </div>
-          <button id="refresh-button" class="icon-button" type="button" title="刷新当前模块" aria-label="刷新当前模块">↻</button>
+          <button id="refresh-button" class="icon-button" type="button" title="刷新当前模块" aria-label="刷新当前模块"></button>
         </header>
         <div id="module-root" class="module-root" tabindex="-1"></div>
         <aside id="batch-result" class="batch-result" aria-live="polite" hidden></aside>

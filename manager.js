@@ -1,15 +1,15 @@
 import { errorMessage, safeHttpUrl } from "./manager-state.mjs";
 
 const ROUTES = {
-  home: { title: "首页", kicker: "管理中心", icon: "⌂", description: "查看各管理模块的可用状态。" },
-  tabs: { title: "标签页与窗口", kicker: "浏览会话", icon: "▤", description: "查找、整理、分组和移动标签页。" },
-  extensions: { title: "扩展程序", kicker: "浏览器能力", icon: "◇", description: "查看和管理已安装扩展。", permissions: ["management"] },
-  history: { title: "历史记录", kicker: "Chrome 数据", icon: "◷", description: "查找和整理 Chrome 自带历史记录。", permissions: ["history"] },
-  trail: { title: "浏览足迹", kicker: "本地轨迹", icon: "◎", description: "独立记录启用后访问的网页并支持本地语义搜索。", permissions: ["history"] },
-  bookmarks: { title: "书签", kicker: "收藏内容", icon: "☆", description: "浏览、搜索、编辑和整理书签。", permissions: ["bookmarks"] },
-  downloads: { title: "下载", kicker: "本机文件", icon: "⇩", description: "查找下载并清理下载列表记录。", permissions: ["downloads"] },
-  privacy: { title: "隐私与网站数据", kicker: "清理数据", icon: "◉", description: "按时间和来源清理 Chrome 保存的数据。", permissions: ["browsingData"] },
-  "site-settings": { title: "网站权限与存储", kicker: "站点控制", icon: "⚙", description: "查看有效权限并管理本扩展创建的规则。", permissions: ["contentSettings", "storage"] },
+  home: { title: "首页", kicker: "管理中心", description: "查看各管理模块的可用状态。" },
+  tabs: { title: "标签页与窗口", kicker: "浏览会话", description: "查找、整理、分组和移动标签页。" },
+  extensions: { title: "扩展程序", kicker: "浏览器能力", description: "查看和管理已安装扩展。", permissions: ["management"] },
+  history: { title: "历史记录", kicker: "Chrome 数据", description: "查找和整理 Chrome 自带历史记录。", permissions: ["history"] },
+  trail: { title: "浏览足迹", kicker: "本地轨迹", description: "独立记录启用后访问的网页并支持本地语义搜索。", permissions: ["history"] },
+  bookmarks: { title: "书签", kicker: "收藏内容", description: "浏览、搜索、编辑和整理书签。", permissions: ["bookmarks"] },
+  downloads: { title: "下载", kicker: "本机文件", description: "查找下载并清理下载列表记录。", permissions: ["downloads"] },
+  privacy: { title: "隐私与网站数据", kicker: "清理数据", description: "按时间和来源清理 Chrome 保存的数据。", permissions: ["browsingData"] },
+  "site-settings": { title: "网站权限与存储", kicker: "站点控制", description: "查看有效权限并管理本扩展创建的规则。", permissions: ["contentSettings", "storage"] },
 };
 
 const root = document.querySelector("#module-root");
@@ -142,7 +142,7 @@ function createHomeModule(ctx) {
           ? `${tabCount} 个标签`
           : authorized ? "可用" : "按需授权";
         grid.append(el("a", { className: "module-card", href: `#/${name}` },
-          el("span", { className: "module-card-icon", ariaHidden: "true" }, meta.icon),
+          el("span", { className: "module-card-icon", ariaHidden: "true" }),
           el("span", {}, el("strong", {}, meta.title), el("small", {}, meta.description)),
           el("span", { className: "module-card-state" }, state),
         ));

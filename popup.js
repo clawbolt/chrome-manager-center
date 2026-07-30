@@ -1,6 +1,8 @@
 import { getVisits } from "./trail-db.mjs";
 import { deriveReadState, errorMessage, safeHttpUrl } from "./manager-state.mjs";
-import { trailView, visibleTrailCount } from "./popup-state.mjs";
+import { trailView } from "./popup-state.mjs";
+
+const TRAIL_LIMIT = 8;
 
 const elements = {
   actionStatus: document.querySelector("#action-status"),
@@ -34,9 +36,8 @@ async function initialize() {
       return;
     }
 
-    trails = (await getVisits({ limit: 10 })).map(trailView);
+    trails = (await getVisits({ limit: TRAIL_LIMIT })).map(trailView);
     renderState({ total: trails.length });
-    if (trails.length) requestAnimationFrame(fitRows);
   } catch (error) {
     console.error("读取浏览足迹失败", error);
     renderState({ error });
@@ -92,21 +93,6 @@ function renderRows(count) {
   elements.list.replaceChildren(fragment);
 }
 
-function fitRows() {
-  const row = elements.list.firstElementChild;
-  if (!row) return;
-
-  const count = visibleTrailCount({
-    availableHeight: window.innerHeight
-      - document.querySelector(".popup-header").offsetHeight
-      - document.querySelector(".popup-footer").offsetHeight,
-    rowHeight: row.offsetHeight,
-    total: trails.length,
-  });
-  renderRows(count);
-  elements.trailCount.textContent = `${count} 条`;
-}
-
 async function openTrail(trail) {
   clearActionStatus();
   const url = safeHttpUrl(trail?.url);
@@ -151,11 +137,9 @@ async function openManager(route) {
 function clearActionStatus() {
   elements.actionStatus.hidden = true;
   elements.actionStatus.textContent = "";
-  requestAnimationFrame(fitRows);
 }
 
 function showActionError(message) {
   elements.actionStatus.hidden = false;
   elements.actionStatus.textContent = message;
-  requestAnimationFrame(fitRows);
 }
