@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>最近足迹</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="popup-shell">
+      <header class="popup-header">
+        <div>
+          <p class="eyebrow">Chrome 管理中心</p>
+          <h1>最近足迹</h1>
+        </div>
+        <span id="trail-count" class="trail-count" aria-live="polite">--</span>
+      </header>
+
+      <main id="trail-panel" class="trail-panel">
+        <p id="read-state" class="read-state" role="status" aria-live="polite">
+          正在读取浏览足迹…
+        </p>
+        <ul id="trail-list" class="trail-list" aria-label="最近浏览足迹" hidden></ul>
+      </main>
+
+      <footer class="popup-footer">
+        <p id="action-status" class="action-status" role="status" aria-live="polite" hidden></p>
+        <nav id="manager-shortcuts" class="manager-shortcuts" aria-label="管理功能快捷入口">
+          <button class="manager-shortcut" type="button" data-route="tabs"><span aria-hidden="true">▤</span>标签页</button>
+          <button class="manager-shortcut" type="button" data-route="extensions"><span aria-hidden="true">◇</span>扩展</button>
+          <button class="manager-shortcut" type="button" data-route="history"><span aria-hidden="true">◷</span>历史</button>
+          <button class="manager-shortcut" type="button" data-route="trail"><span aria-hidden="true">◎</span>足迹</button>
+          <button class="manager-shortcut" type="button" data-route="bookmarks"><span aria-hidden="true">☆</span>书签</button>
+          <button class="manager-shortcut" type="button" data-route="downloads"><span aria-hidden="true">⇩</span>下载</button>
+          <button class="manager-shortcut" type="button" data-route="privacy"><span aria-hidden="true">◉</span>隐私</button>
+          <button class="manager-shortcut" type="button" data-route="site-settings"><span aria-hidden="true">⚙</span>网站设置</button>
+        </nav>
+      </footer>
+    </div>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

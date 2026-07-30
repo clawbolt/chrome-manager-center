@@ -1,0 +1,10 @@
+{
+  "name": "chrome-manager-center",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --check background.js && node --check popup.js && node --check popup-state.mjs && node --check manager.js && node --check manager-state.mjs && node --check browser-data.mjs && node --check trail-db.mjs && node --check semantic-search.mjs && node --check modules/tabs.mjs && node --check modules/extensions.mjs && node --check modules/history.mjs && node --check modules/trail.mjs && node --check modules/bookmarks.mjs && node --check modules/downloads.mjs && node --check modules/site-data.mjs",
+    "test": "npm run check && node test-tab-utils.mjs && node test-manager-state.mjs && node test-popup-state.mjs && node test-site-data.mjs && node test-manager-modules.mjs"
+  }
+}

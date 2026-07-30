@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chrome 管理中心</title>
+    <link rel="stylesheet" href="manager.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="主导航">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">C</span>
+          <div>
+            <strong>Chrome 管理中心</strong>
+            <span>本机浏览器工具</span>
+          </div>
+        </div>
+        <nav id="primary-nav" class="primary-nav">
+          <a href="#/home" data-route="home"><span aria-hidden="true">⌂</span>首页</a>
+          <a href="#/tabs" data-route="tabs"><span aria-hidden="true">▤</span>标签页与窗口</a>
+          <a href="#/extensions" data-route="extensions"><span aria-hidden="true">◇</span>扩展程序</a>
+          <a href="#/history" data-route="history"><span aria-hidden="true">◷</span>历史记录</a>
+          <a href="#/trail" data-route="trail"><span aria-hidden="true">◎</span>浏览足迹</a>
+          <a href="#/bookmarks" data-route="bookmarks"><span aria-hidden="true">☆</span>书签</a>
+          <a href="#/downloads" data-route="downloads"><span aria-hidden="true">⇩</span>下载</a>
+          <a href="#/privacy" data-route="privacy"><span aria-hidden="true">◉</span>隐私与网站数据</a>
+          <a href="#/site-settings" data-route="site-settings"><span aria-hidden="true">⚙</span>网站权限与存储</a>
+        </nav>
+        <div class="local-note">数据仅在当前页面和 Chrome 本机 API 中处理</div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p id="page-kicker" class="kicker">管理中心</p>
+            <h1 id="page-title">首页</h1>
+          </div>
+          <button id="refresh-button" class="icon-button" type="button" title="刷新当前模块" aria-label="刷新当前模块">↻</button>
+        </header>
+        <div id="module-root" class="module-root" tabindex="-1"></div>
+        <aside id="batch-result" class="batch-result" aria-live="polite" hidden></aside>
+        <div id="live-status" class="live-status" role="status" aria-live="polite"></div>
+      </main>
+    </div>
+
+    <dialog id="confirm-dialog" class="confirm-dialog" aria-labelledby="confirm-title">
+      <form method="dialog">
+        <h2 id="confirm-title">确认操作</h2>
+        <p id="confirm-message"></p>
+        <label id="confirm-input-wrap" class="field" hidden>
+          <span>请输入确认文字</span>
+          <input id="confirm-input" type="text" autocomplete="off" />
+        </label>
+        <div class="dialog-actions">
+          <button value="cancel" type="submit">取消</button>
+          <button id="confirm-submit" class="danger" value="confirm" type="submit">确认</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="manager.js"></script>
+  </body>
+</html>
