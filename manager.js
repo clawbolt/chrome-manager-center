@@ -97,7 +97,8 @@ async function route(preserveFocus = false) {
     if (!preserveFocus) root.focus({ preventScroll: true });
   } catch (error) {
     if (generation !== routeGeneration) return;
-    root.replaceChildren(renderState("error", "模块加载失败", errorMessage(error)));
+    console.error("模块加载失败", error);
+    root.replaceChildren(renderState("error", "模块加载失败", "请刷新后重试；如果问题持续，请在扩展管理页重新加载本扩展。"));
   }
 }
 

@@ -38,6 +38,7 @@ async function initialize() {
     renderState({ total: trails.length });
     if (trails.length) requestAnimationFrame(fitRows);
   } catch (error) {
+    console.error("读取浏览足迹失败", error);
     renderState({ error });
   }
 }
@@ -48,7 +49,7 @@ function renderState({ loading = false, authorized = true, error = null, total =
     loading: "正在读取浏览足迹…",
     unauthorized: "浏览足迹尚未启用",
     empty: "还没有浏览足迹",
-    error: `读取浏览足迹失败：${errorMessage(error)}`,
+    error: "暂时无法读取浏览足迹，请稍后重试",
   };
 
   elements.trailCount.textContent = state === "ready" ? `${total} 条` : "--";
