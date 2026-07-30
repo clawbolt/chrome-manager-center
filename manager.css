@@ -214,14 +214,33 @@ input[type="checkbox"] { width: 16px; height: 16px; margin: 0; accent-color: var
 @media (max-width: 520px) {
   .brand strong { font-size: 13px; }
   h1 { font-size: 19px; }
+  .module-layout, .settings-band, .toolbar, .field { min-width: 0; }
   .toolbar { align-items: stretch; }
   .field, .toolbar > button { width: 100%; }
+  .field > input, .field > select { width: 100%; min-width: 0; }
   .selection-bar button { flex: 1 1 auto; }
   .management-tool-controls > button, .management-tool-controls .field { width: 100%; }
   .module-card { min-height: 96px; padding: 14px; }
   .module-card-state { margin-top: 0; }
   .category-grid { grid-template-columns: 1fr; }
   .action-band { align-items: stretch; flex-direction: column; }
+  .data-header.trail-columns { display: none; }
+  .trail-day-heading { min-width: 0; }
+  .data-row.trail-columns {
+    min-width: 0;
+    grid-template-columns: 50px minmax(0, 1fr) 56px;
+    grid-template-areas:
+      "time page action"
+      "count page action";
+    align-items: start;
+    padding: 10px 12px;
+    gap: 3px 10px;
+  }
+  .data-row.trail-columns > :nth-child(1) { grid-area: time; }
+  .data-row.trail-columns > :nth-child(2) { grid-area: page; align-self: center; }
+  .data-row.trail-columns > :nth-child(3) { grid-area: count; color: var(--muted); font-size: 11px; }
+  .data-row.trail-columns > :nth-child(4) { grid-area: action; align-self: center; }
+  .data-row.trail-columns .row-actions button { min-height: 44px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
